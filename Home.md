@@ -157,13 +157,13 @@ default behavior of events without stop propagation
 
 [Default behavior of events without stop propagation.webm](https://github.com/NeverGiveUp143/JS/assets/112794374/c8afb899-095d-4b5b-a95e-510fd7a0ae67)
 
-# Difference between stopPropagation() and preventDefault()
+## Difference between stopPropagation() and preventDefault()
 
-## 1.stopPropagation():
+### 1.stopPropagation():
 The stopPropagation() method is used to stop the event from propagating through the DOM tree, either in the capturing or bubbling phase.
 It prevents the event from reaching any other event listeners on the same element or any ancestor or descendant elements.
 This method does not affect the default action associated with the event.
-## 2.preventDefault():
+### 2.preventDefault():
 The preventDefault() method is used to prevent the browser's default behavior associated with the event.
 For example, if you have a link (<a> element) and you want to prevent it from navigating to a new page when clicked, you can use preventDefault().
 
