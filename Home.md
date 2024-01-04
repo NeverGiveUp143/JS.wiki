@@ -167,3 +167,54 @@ This method does not affect the default action associated with the event.
 The preventDefault() method is used to prevent the browser's default behavior associated with the event.
 For example, if you have a link (<a> element) and you want to prevent it from navigating to a new page when clicked, you can use preventDefault().
 
+# JavaScript this keyword
+In JavaScript, the this keyword is a special keyword that refers to the current context, or the object that the function is a method of, or the object that is currently being referred to. The behavior of this depends on how a function is called.
+
+### 1.Global Context:
+If this is used outside of any function or method, it refers to the global object. In a web browser, the global object is usually the window object.
+  Example: 
+ ```
+    console.log(this); // Points to the global object (e.g., window in a browser)
+```
+ ![image](https://github.com/NeverGiveUp143/JS/assets/112794374/6718b7fb-78e7-4458-91cb-ee955c0b986f)
+
+### 2.Function Context:
+When this is used within a regular function (not an arrow function), its value is determined by how the function is called. If the function is called as a method of an object, this refers to that object.
+  Example:
+ ```
+const person = {
+  name: 'John',
+  greet: function() {
+    console.log(`Hello, my name is ${this.name}.`);
+    console.log(this); // Points to the person object
+  }
+};
+
+person.greet(); // Outputs: Hello, my name is John.
+
+ ```
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/498d09d9-38b2-4ac7-a2ff-a6c3c4c0a4e8)
+
+### 3.Constructor Context:
+When a function is used as a constructor (with the new keyword), this refers to the newly created object.
+
+```
+function MyClass() {
+  this.property = 'value';
+}
+const myInstance = new MyClass();
+console.log(myInstance); 
+
+```
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/0bb4bf2e-96a8-4599-993c-d8e55520fdcf)
+
+### 4.Event Handler Context:
+In event handler functions, this often refers to the DOM element that triggered the event.
+
+```
+document.getElementById('myButton').addEventListener('click', function() {
+  console.log(this); // Points to the clicked button element
+});
+
+```
+
