@@ -50,23 +50,29 @@ resize: Triggered when the window is resized.
 To handle events, you can use the addEventListener method to attach a function (event handler) to an HTML element. The event handler will be executed when the specified event occurs.
 
  Example: Adding a click event listener to a button
-     const button = document.getElementById('button1');
 
+     ```
+     const button = document.getElementById('button1');
      button.addEventListener('click', function() {
            console.log('Button clicked!');
      });
+
+    ```
 
 ## 3.Event Object:
 When an event occurs, an event object is automatically created and passed to the event handler. This object contains information about the event, such as the type of event, the target element, and any additional data.
 
    Example: Accessing the event object in a click event handler
-        const button = document.getElementById('button2');
 
+       ```
+        const button = document.getElementById('button2');
         button.addEventListener('click', function(event) {
            console.log('Button clicked!');
            console.log('Event type:', event.type);
            console.log('Target element:', event.target);
         });
+
+       ```
 
 ## Event Propagation:
 Events in the DOM tree can propagate in two phases: capturing phase and bubbling phase. You can control this flow using the addEventListener method's third parameter (useCapture). By default, it's set to false, which means events follow the bubbling phase.
@@ -77,7 +83,7 @@ Events in the DOM tree can propagate in two phases: capturing phase and bubbling
    Bubbling is the default behavior for most events in the DOM.
 
   Example: Bubbling phase
-
+      ```
       const parentElement = document.getElementById('parentElement');
 
       parentElement.addEventListener('click', function() {
@@ -89,7 +95,7 @@ Events in the DOM tree can propagate in two phases: capturing phase and bubbling
       childElement.addEventListener('click', function() {
           console.log('Child element clicked!');
       });
-    
+    ```
     
   ![image](https://github.com/NeverGiveUp143/JS/assets/112794374/844027bc-eec3-4dfd-9fbd-2bba1e71e419)
 
@@ -163,6 +169,7 @@ default behavior of events without stop propagation
 The stopPropagation() method is used to stop the event from propagating through the DOM tree, either in the capturing or bubbling phase.
 It prevents the event from reaching any other event listeners on the same element or any ancestor or descendant elements.
 This method does not affect the default action associated with the event.
+
 ### 2.preventDefault():
 The preventDefault() method is used to prevent the browser's default behavior associated with the event.
 For example, if you have a link (<a> element) and you want to prevent it from navigating to a new page when clicked, you can use preventDefault().
@@ -217,4 +224,137 @@ document.getElementById('myButton').addEventListener('click', function() {
 });
 
 ```
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/86ca141e-3eb5-40be-9a3b-7c3cd99c451d)
+
+### 5.Arrow Functions:
+Arrow functions do not have their own this context. Instead, they inherit this from the enclosing scope.This behavior makes arrow functions particularly useful in certain situations, but it also means that you cannot directly manipulate the this value inside an arrow function using methods like bind, call, or apply as you would with regular functions.
+
+If you need to manipulate the this object, you would typically use a regular function declaration or a function expression.
+
+```
+const arrowFunction = () => {
+  console.log(this); // Inherits this from the surrounding context
+};
+
+arrowFunction();
+
+```
+
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/f0e33b8f-22d6-4eb3-8d0a-be5a3eb9e5b1)
+
+
+# JavaScript Promises
+
+In JavaScript, a Promise is an object that represents the eventual completion or failure of an asynchronous operation and its resulting value. Promises provide a cleaner way to work with asynchronous code compared to traditional callback patterns, making it easier to handle complex sequences of asynchronous tasks.
+
+```
+<html>
+<head>
+    <title>JavaScript Promise with setTimeout() function example</title>
+</head>
+<body>
+    <script>
+        let passexam = true;
+
+        let res = new Promise(function (resolve, reject) {
+            setTimeout(() => {
+                if (passexam) {
+                    resolve("Dad gifted the new mobile.");
+                } else {
+                    reject("Dad has not gifted the mobile.");
+                }
+            }, 5 * 1000);
+        });
+
+        // Handle the resolved and rejected states of the Promise
+        res.then((result) => {
+            console.log(result); // This will be executed if the Promise is resolved
+        }).catch((error) => {
+            console.error(error); // This will be executed if the Promise is rejected
+        });
+    </script>
+</body>
+</html>
+
+```
+[Promise-setTimeOut.webm](https://github.com/NeverGiveUp143/JS/assets/112794374/49bb4499-ce72-4d70-a0f1-3da4a7aefa4c)
+
+## 1.Chaining Promises:
+One powerful feature of Promises is the ability to chain them together using the .then() method, allowing for more complex asynchronous workflows
+
+```
+const firstPromise = new Promise((resolve, reject) => {
+  // Asynchronous operation
+  resolve("First operation completed");
+});
+
+const secondPromise = (message) => {
+  return new Promise((resolve, reject) => {
+    // Asynchronous operation using the result of the first promise
+    resolve(`${message}, second operation completed`);
+  });
+};
+
+firstPromise
+  .then((result) => {
+    return secondPromise(result);
+  })
+  .then((finalResult) => {
+    console.log(finalResult);
+  })
+  .catch((error) => {
+    console.error("Error:", error);
+  });
+
+```
+
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/b72694c0-bc88-49e2-8845-5ec5f23a86f5)
+
+### 2.Promise.all():
+The Promise.all() method is used when you have multiple promises and you want to wait for all of them to complete
+
+```
+ const promise1 = Promise.resolve("Promise 1 resolved");
+const promise2 = new Promise((resolve) => setTimeout(() => resolve("Promise 2 resolved"), 2000));
+
+Promise.all([promise1, promise2])
+  .then((results) => {
+    console.log("All promises resolved:", results);
+  })
+  .catch((error) => {
+    console.error("Error:", error);
+  });
+
+```
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/d9500c5e-b6fe-47c2-9002-d1bc9141fab7)
+
+### 3.Promise.race() 
+Promise.race() is a method that takes an array of promises and returns a new promise that is settled (either resolved or rejected) as soon as the first promise in the array is settled. It doesn't wait for all promises to be resolved or rejected; it resolves or rejects as soon as any of the promises in the array settles.
+
+```
+const promise1 = new Promise((resolve, reject) => {
+  setTimeout(() => resolve('Promise 1 resolved'), 2000);
+});
+
+const promise2 = new Promise((resolve, reject) => {
+  setTimeout(() => resolve('Promise 2 resolved'), 1000);
+});
+
+const promise3 = new Promise((resolve, reject) => {
+  setTimeout(() => reject('Promise 3 rejected'), 1500);
+});
+
+const racePromise = Promise.race([promise1, promise2, promise3]);
+
+racePromise
+  .then((result) => {
+    console.log('The first promise to settle:', result);
+  })
+  .catch((error) => {
+    console.error('The first promise to be rejected:', error);
+  });
+
+```
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/4a0416b7-b815-4fbc-9d6b-ef30c09c924f)
+
 
