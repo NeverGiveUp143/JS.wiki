@@ -128,6 +128,110 @@ The terms parent, child, and sibling are used to describe the relationships.
 
 ![image](https://github.com/NeverGiveUp143/JS/assets/112794374/c372feb1-77a3-43ea-b88d-571857cda305)
 
+### Navigating Between Nodes
+we can use the following node properties to navigate between nodes with JavaScript:
 
+parentNode
+childNodes[nodenumber]
+firstChild
+lastChild
+nextSibling
+previousSibling
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <div id = 'parentElement'>
+        <ul>
+          <li>Item 1</li>
+          <li>Item 2</li>
+          <li>Item 3</li>
+          <li>Item 4</li>
+          <li>Item 5</li>
+        </ul>
+      </div>
+  </body>
+  <script>
+  
+  const parentElement = document.getElementsByTagName('div')
+  
+  const childToAppend = document.createElement('P')
+  
+  childToAppend.innerText = 'One Piece'
+  
+  parentElement[0].insertBefore(childToAppend,parentElement[0].firstChild)
+  
+  const listElement = document.getElementsByTagName('ul')
+  
+  console.log(listElement[0])
+  console.log('parentNode',listElement[0].parentNode)
+  console.log('childNodes',listElement[0].childNodes)
+  console.log('children',listElement[0].children)
+  console.log('firstChild',listElement[0].firstChild)
+  console.log('lastChild',listElement[0].lastChild)
+  console.log('nextSibling',listElement[0].nextSibling)
+  console.log('previousSibling',listElement[0].previousSibling)
+  
+  let nodeIndex = 0
+  
+  const redButton = document.createElement('Button')
+  
+  redButton.innerText = 'Red'
+  
+  redButton.id = 'redBtn'
+  
+  parentElement[0].insertBefore(redButton, parentElement[0].lastChild)
+  
+  const greenButton = document.createElement('Button')
+  
+  greenButton.innerText = 'Green'
+  
+  greenButton.id = 'greenBtn'
+  
+  parentElement[0].insertBefore(greenButton, parentElement[0].lastChild)
+  
+  const nextButton = document.createElement('Button')
+  
+  nextButton.innerText = 'Next'
+  
+  nextButton.id = 'nextBtn'
+  
+  parentElement[0].insertBefore(nextButton, parentElement[0].lastChild)
+  
+  document.getElementById('redBtn').addEventListener('click', function (){
+    const currentNode = listElement[0].children[nodeIndex];
+    
+    currentNode.style.color = 'red'
+  })
+  
+  document.getElementById('greenBtn').addEventListener('click', function (){
+    const currentNode = listElement[0].children[nodeIndex];
+    
+    currentNode.style.color = 'green'
+  })
+  
+    document.getElementById('nextBtn').addEventListener('click', function (){
+    if(nodeIndex >= listElement[0].children.length-1)
+    {
+      nodeIndex = 0
+      return
+    }
+    
+    nodeIndex++
+  })
+  
+  </script>
+</html>
+
+```
+
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/b9225481-7819-4479-a256-3c3f2052a55a)
+
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/aca05882-8a5b-481c-8f1e-4f758c758dfb)
 
  
