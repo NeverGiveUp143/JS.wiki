@@ -151,6 +151,7 @@ console.log(myCircle.getColor()); // Outputs: Circle Color: blue
  ## Generator Functions
 Generator functions in JavaScript are special types of functions that allow you to pause their execution and later resume it
 Syntax:
+```
 function* simpleGenerator() {
 
     yield 1;
@@ -171,5 +172,6 @@ console.log(generator.next()); // { value: 3, done: false }
 
 console.log(generator.next()); // { value: undefined, done: true }
 
+```
 When a generator function is called, it returns an iterator, and the code inside the generator is only executed when the iterator's next() method is called
  
