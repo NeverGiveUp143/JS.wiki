@@ -148,6 +148,94 @@ console.log(myCircle.getColor()); // Outputs: Circle Color: blue
 </body>
 </html>
 ```
+
+
+## JavaScript Console Object
+
+1.**console.assert() Method: ** 
+
+The Console.Assert() method in JavaScript is used to write an error message to the console if an assertion fails. If an assertion is true, it will print nothing.
+
+```
+<html>
+<head>
+    <title>JavaScript console assert() method example</title>
+</head>
+<body>
+    <script>
+        //sample code1
+        function test() {
+            a = -10;
+            window.console.assert(a === -10, "a is not equal to -10"); //true
+            console.assert(a >= 0, 'a is negative') //false
+        }
+        test();
+
+        //sample code2
+        let x = 1;
+        let y = 2;
+        console.assert(x + y == 11, "x+y is not equal to 11 'false'"); //false
+
+        //sample code3
+        /*truthy value, nothing will be logged
+         */
+        console.assert(1, '1 is falsy value');
+        console.assert(true, 'true is falsy value');
+        console.assert('hello javascript', 'hello JavaScript is a falsy value');
+
+        /*falsy value, assertion failed error logged
+         */
+        console.assert(0, '0 is falsy value');
+        console.assert(false, 'false is falsy value');
+        console.assert('', 'an empty string is a falsy value');
+        console.assert(null, 'null is a falsy value');
+        console.assert(undefined, 'undefined is a falsy value');
+        console.assert(NaN, 'NAN is a falsy value');
+    </script>
+</body>
+</html>
+
+```
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/0a33c259-c91c-40f4-bd4b-90f23de2916b)
+
+2.**console.clear() Method**
+
+The Console.Clear() method is used to clear the console history. In other words, this method removes previously printed messages. After clearing the console this method writes “Console was cleared” in the console.
+
+Syntax: console.clear()
+
+```
+<html>
+<head>
+    <title>JavaScript console clear() method example</title>
+</head>
+<body>
+    <script>
+        console.log("JavaScript Console clear method demo.")
+        console.clear();
+    </script>
+</body>
+</html>
+
+```
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/cae62e44-e0e4-4981-85ef-b2555f0b276e)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  ## Generator Functions
 Generator functions in JavaScript are special types of functions that allow you to pause their execution and later resume it
 Syntax:
