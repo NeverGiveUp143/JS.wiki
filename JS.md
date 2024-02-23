@@ -220,19 +220,44 @@ Syntax: console.clear()
 ```
 ![image](https://github.com/NeverGiveUp143/JS/assets/112794374/cae62e44-e0e4-4981-85ef-b2555f0b276e)
 
+3.**console.count() Method**
+
+Syntax: console.count(label)
+
+Parameters:
+label – This is an optional parameter. A string value is supplied as a label, count() method will count the number of times it has been invoked with that label. If no label is specified, the count() method displays the count with the default label. The label “Default” is used as a default value.
 
 
+```
 
+<html>
+<head>
+    <title>JavaScript console count() method example</title>
+</head>
+<body>
+    <script>
+        //sample code1
+        console.count('Hello World');
+        console.count('Hello World');
 
+        //sample code2
+        console.count();
+        console.count();
+        console.count();
 
+        //sample code3
+        for (let i = 0; i < 5; i++) {
+            console.count(i);
+        }
+    </script>
+</body>
+</html>
 
+```
 
+![image](https://github.com/NeverGiveUp143/JS/assets/112794374/42b3c477-d49c-4615-ae76-63010799c94f)
 
-
-
-
-
-
+4. **console.countReset() Method**
 
 
 
