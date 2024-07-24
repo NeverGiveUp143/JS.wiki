@@ -21,7 +21,7 @@ A JavaScript engine is a software component that executes JavaScript code. It tr
 
 5. At the same time engine is actually running the Javascript code
 
-6. Bytecode is used by optimizing compiler along with profiling data
+6. Bytecode is used by optimizing compiler along with [profiling data](https://github.com/NeverGiveUp143/JS/wiki/Extra-Info#what-profiling-data-includes)
 
 7. "Optimizing compiler" make certain assumptions based on profiling data and produces highly optimized machine code.
 
