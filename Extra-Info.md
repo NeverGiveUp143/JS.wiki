@@ -49,3 +49,40 @@ function processArray(arr) {
 * It can inline the length check and loop unrolling optimizations, reducing the overhead of the loop.
 
 By leveraging profiling data, the optimizing compiler can produce highly efficient machine code tailored to the observed usage patterns of the code, resulting in improved performance during execution.
+
+
+
+
+### What is AST (Abstract syntax tree)
+
+An Abstract Syntax Tree (AST) is a tree-like data structure that represents the syntactic structure of source code. It is an intermediate representation of the code that is used by compilers and interpreters to analyze and execute the program.
+Here's an example of how an AST might look for a simple JavaScript expression:
+
+```
+x + y * z
+```
+The AST for this expression would look like this:
+
+```
+    +
+   / \
+  x   *
+     / \
+    y   z
+
+```
+**In this AST:**
+
+* The root node represents the addition operator (+)
+* The left child of the root is the variable x
+* The right child of the root is the multiplication operator (*)
+* The left child of the multiplication operator is the variable y
+* The right child of the multiplication operator is the variable z
+
+The AST captures the precedence and associativity of the operators. In this case, the multiplication (*) has higher precedence than the addition (+), so it is evaluated first.
+
+The AST is constructed by the parser component of the compiler or interpreter. The parser takes the raw source code and breaks it down into a tree-like structure that represents the syntactic relationships between the various elements of the code.
+
+Once the AST is constructed, it can be analyzed and transformed by various compiler passes. For example, the AST can be optimized to improve performance, or it can be translated into lower-level representations like bytecode or machine code.
+
+ASTs are a fundamental component of modern compilers and interpreters, and understanding how they work is important for anyone interested in programming language design and implementation.
