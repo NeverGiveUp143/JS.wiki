@@ -30,6 +30,48 @@ Sometimes there is a case where the 'optimization' assumption is incorrect and t
 JS Engine usually optimizes "hot functions" and uses inline caching techniques to optimize the code.
 
 
+## Execution Flow of V8
+
+![image](https://github.com/user-attachments/assets/cfcfb8b3-0409-46de-b8f0-7f520ceaf171)
+
+**The execution flow in the V8 JavaScript engine can be summarized as follows:**
+
+### Parsing and Compilation
+
+**Parsing**
+
+* The V8 engine first parses the JavaScript code into an Abstract Syntax Tree (AST).
+* The parser breaks down the code into tokens and constructs the AST, which represents the hierarchical structure of the code.
+
+**Compilation**
+
+* V8 uses a Just-In-Time (JIT) compilation approach to convert the AST into optimized machine code.
+* Initially, the Ignition interpreter compiles the AST into bytecode, which is a lower-level representation of the JavaScript code.
+* The TurboFan compiler then analyzes the bytecode and generates highly optimized machine code that can be efficiently executed.
+
+### Execution
+
+**Call Stack and Heap**
+
+* V8 maintains a call stack to keep track of the functions being called and their execution contexts.
+* The heap is where objects and other data structures are stored in memory.
+
+**Event Loop**
+
+* Since V8 lacks its own event loop, it integrates with the event loop provided by the hosting environment (e.g., the browser's event loop or the libuv library in Node.js).
+* The event loop handles asynchronous tasks, such as I/O operations, by offloading them to separate threads or the operating system, ensuring the main JavaScript thread remains responsive.
+
+### Inline Caching
+
+* V8 uses Inline Caching (IC) to optimize property access and method calls.
+* ICs keep track of the shapes of objects and the locations of their properties, allowing for faster lookups during execution.
+
+### Garbage Collection
+
+* V8 employs a generational garbage collector to automatically manage the memory used by the JavaScript application.
+* The garbage collector periodically identifies and reclaims memory occupied by objects that are no longer in use.
+
+By leveraging these techniques, the V8 JavaScript engine is able to provide high-performance execution of JavaScript code, enabling the development of complex and responsive web applications and server-side JavaScript environments like Node.js.
 
 
 ## JavaScript Hoisting
