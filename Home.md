@@ -1,4 +1,18 @@
 # JS
+
+# JS Engine
+
+A JavaScript engine is a software component that executes JavaScript code. It translates human-readable JavaScript code into machine-readable instructions that the computer's hardware can execute.
+
+**Notable JavaScript Engines**
+
+![image](https://github.com/user-attachments/assets/44afa4fa-f3ca-4cc5-a9c2-f5c1e518f2fd)
+
+
+
+
+
+
 ## JavaScript Hoisting
 Hoisting is a behavior in JavaScript where variable and function declarations are moved to the top of their containing scope during the compilation phase. This means that you can use a variable or function before it is declared in your code. However, it's important to note that only the declarations are hoisted, not the initializations.
 
