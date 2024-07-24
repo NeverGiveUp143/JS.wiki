@@ -8,7 +8,26 @@ A JavaScript engine is a software component that executes JavaScript code. It tr
 
 ![image](https://github.com/user-attachments/assets/44afa4fa-f3ca-4cc5-a9c2-f5c1e518f2fd)
 
+![image](https://github.com/user-attachments/assets/0cf07f49-5d75-412b-a11c-01c203a0a8bf)
 
+
+1. Javascript source code is passed to "Parser"
+
+2. Parser divides the code into multiple tokens
+
+3. It is converted into AST (Abstract Syntax Tree), a tree-like structure that represents functions, conditionals, scopes etc.
+
+4. This AST is passed to the interpreter which converts the code into Bytecode.
+
+5. At the same time engine is actually running the Javascript code
+
+6. Bytecode is used by optimizing compiler along with profiling data
+
+7. "Optimizing compiler" make certain assumptions based on profiling data and produces highly optimized machine code.
+
+Sometimes there is a case where the 'optimization' assumption is incorrect and then it goes back to the previous version via the "Deoptimize" phase (where it actually becomes the overhead to us)
+
+JS Engine usually optimizes "hot functions" and uses inline caching techniques to optimize the code.
 
 
 
