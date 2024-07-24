@@ -40,7 +40,7 @@ JS Engine usually optimizes "hot functions" and uses inline caching techniques t
 
 **Parsing**
 
-* The V8 engine first parses the JavaScript code into an Abstract Syntax Tree (AST).
+* The V8 engine first parses the JavaScript code into an Abstract Syntax Tree ([AST](https://github.com/NeverGiveUp143/JS/wiki/Extra-Info/_edit#what-is-ast-abstract-syntax-tree)).
 * The parser breaks down the code into tokens and constructs the AST, which represents the hierarchical structure of the code.
 
 **Compilation**
