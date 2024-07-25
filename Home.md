@@ -104,6 +104,211 @@ JIT compilers are used in Java and .NET runtimes. They provide the flexibility o
 **Compiler:** Translates entire source code to machine code before execution
 **JIT Compiler:** Interprets bytecode initially, compiling frequently executed parts to optimized machine code at runtime
 
+The call stack and memory heap are two fundamental concepts in computer programming that manage how data is stored and accessed during the execution of a program. Understanding these concepts is crucial for optimizing performance and debugging issues such as memory leaks and stack overflows.
+
+**Call Stack**
+
+The call stack is a stack data structure that keeps track of active subroutines (or function calls) in a program. It follows the Last-In, First-Out (LIFO) principle, meaning the last function called is the first one to complete execution and return control to the previous function.
+
+**How It Works**
+
+When a function is called, a new stack frame is created and pushed onto the call stack. This stack frame contains:
+
+**Return Address:** The location in the code to return to after the function finishes executing.
+
+**Local Variables:** Variables defined within the function.
+
+**Parameters:** Arguments passed to the function.
+
+When the function completes, its stack frame is popped off the stack, and control returns to the function that called it.
+Example
+Consider the following JavaScript code:
+
+````
+
+function greet() {
+    console.log("Hello");
+}
+
+function main() {
+    greet();
+}
+
+main();
+
+````
+
+1. When main() is called, a stack frame for main is created and pushed onto the call stack.
+2. Inside main(), greet() is called, so a new stack frame for greet is pushed on top of the stack.
+3. The greet function executes and prints "Hello", then its stack frame is popped off, returning control to main.
+4. Finally, main completes, and its stack frame is also popped off.
+
+The call stack during execution would look like this:
+````
+| greet() |
+| main()  |
+````
+
+**Stack Overflow**
+
+A stack overflow occurs when there are too many nested function calls, exhausting the stack's allocated memory. This is often due to excessive recursion without a base case. For example:
+
+````
+function recursive() {
+    recursive(); // Calls itself indefinitely
+}
+
+recursive();
+
+````
+This will eventually lead to a stack overflow error.
+
+### Memory Heap
+
+**Definition**
+
+The memory heap is a region of a computer's memory used for dynamic memory allocation. Unlike the call stack, the heap does not follow a strict LIFO order and allows for the allocation and deallocation of memory at any time.
+
+**How It Works**
+
+When a program needs to allocate memory for objects or data structures that may change in size or need to persist beyond the current function call, it uses the heap. Memory on the heap is managed through pointers and references, allowing for more flexible memory usage.
+Example
+In JavaScript, objects and arrays are stored in the heap:
+
+````
+let obj = { name: "Alice" }; // Allocated in the heap
+let arr = [1, 2, 3]; // Allocated in the heap
+
+````
+In this case, obj and arr are stored in the heap, and their references are stored in the call stack. When a function that uses these variables completes, the references in the call stack are removed, but the objects in the heap remain until they are no longer referenced and can be garbage collected.
+
+### Memory Management
+
+Memory management in the heap can lead to issues such as memory leaks if allocated memory is not properly released. Languages like JavaScript manage memory automatically through garbage collection, which periodically frees up memory that is no longer in use.
+
+### Summary
+
+**Call Stack:** A LIFO structure that manages function calls, storing return addresses, local variables, and parameters. It is prone to overflow with excessive recursion.
+
+**Memory Heap:** A dynamic memory area that allows for flexible allocation and deallocation of memory for objects and data structures. It requires careful management to avoid memory leaks.
+
+Understanding these two memory management concepts is crucial for efficient programming and debugging in languages that utilize them, such as JavaScript, C, and others.
+
+## Memory leak
+
+A memory leak occurs when a program allocates memory on the heap but fails to release it after it is no longer needed. This can lead to increased memory usage over time, potentially exhausting available memory and causing the application or system to slow down or crash.
+Causes of Memory Leaks
+
+**Failure to Free Memory:** When dynamically allocated memory is not freed.
+
+**Lost References:** When pointers to allocated memory are overwritten or go out of scope, making it impossible to free the memory.
+
+**Circular References:** In languages with garbage collection, circular references can prevent memory from being freed.Here are some common causes of memory leaks in JavaScript with examples:
+
+1. **Failing to Clear Event Listeners**
+Event listeners attached to DOM elements can lead to memory leaks if they are not properly removed when the associated DOM elements are removed or no longer needed.
+
+````
+// Attach event listener
+document.getElementById('myButton').addEventListener('click', onClick);
+
+function onClick() {
+  // Handle click event
+}
+
+// Remove button from DOM
+document.getElementById('myButton').remove();
+````
+In this example, even though the button has been removed from the DOM, the onClick function is still referenced by the event listener, preventing it from being garbage collected. To fix this, you should remove the event listener when the button is removed:
+
+````
+// Attach event listener
+const button = document.getElementById('myButton');
+button.addEventListener('click', onClick);
+
+function onClick() {
+  // Handle click event
+}
+
+// Remove button from DOM and clear event listener
+button.removeEventListener('click', onClick);
+button.remove();
+
+````
+**2. Keeping References to Objects Unnecessarily**
+Holding onto references to objects that are no longer needed can prevent them from being garbage collected, leading to memory leaks.
+
+````
+let cache = [];
+
+function addToCache(obj) {
+  cache.push(obj);
+}
+
+function useCache() {
+  for (let i = 0; i < cache.length; i++) {
+    // Use cached object
+  }
+}
+
+````
+In this case, if addToCache is called repeatedly without removing items from the cache array, the memory used by the cached objects will not be freed, causing a memory leak. To prevent this, you should remove references to objects when they are no longer needed:
+
+````
+let cache = [];
+
+function addToCache(obj) {
+  cache.push(obj);
+}
+
+function useCache() {
+  for (let i = 0; i < cache.length; i++) {
+    // Use cached object
+  }
+  cache = []; // Clear cache
+}
+````
+
+**3. Circular References**
+Circular references occur when two or more objects hold references to each other, preventing the garbage collector from collecting them. This can happen when using closures or certain data structures.
+
+````
+function createCircularReference() {
+  let obj1 = {};
+  let obj2 = {
+    ref: obj1
+  };
+  obj1.ref = obj2;
+  return obj1;
+}
+
+let circularRef = createCircularReference();
+
+````
+In this example, obj1 and obj2 have circular references, preventing them from being garbage collected. To avoid this, you should break the circular reference by setting one of the references to null:
+
+````
+function createCircularReference() {
+  let obj1 = {};
+  let obj2 = {
+    ref: obj1
+  };
+  obj1.ref = obj2;
+  return obj1;
+}
+
+let circularRef = createCircularReference();
+circularRef.ref.ref = null; // Break circular reference
+
+````
+
+To avoid memory leaks in JavaScript, it's important to:
+1. Remove event listeners when associated DOM elements are removed or no longer needed.
+2. Remove references to objects when they are no longer needed.
+3. Break circular references by carefully managing object references.
+
+Additionally, tools like the Chrome DevTools Memory panel can help identify and diagnose memory leaks in JavaScript applications.
+
 ## JavaScript Hoisting
 Hoisting is a behavior in JavaScript where variable and function declarations are moved to the top of their containing scope during the compilation phase. This means that you can use a variable or function before it is declared in your code. However, it's important to note that only the declarations are hoisted, not the initializations.
 
