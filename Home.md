@@ -100,9 +100,12 @@ A JIT compiler is a combination of an interpreter and a compiler. It first inter
 JIT compilers are used in Java and .NET runtimes. They provide the flexibility of interpretation with the performance benefits of compilation for frequently executed code.
 
 ### In summary:
+
 **Interpreter:** Executes code line by line without compiling
 **Compiler:** Translates entire source code to machine code before execution
 **JIT Compiler:** Interprets bytecode initially, compiling frequently executed parts to optimized machine code at runtime
+
+## Call Stack And Memory Heap
 
 The call stack and memory heap are two fundamental concepts in computer programming that manage how data is stored and accessed during the execution of a program. Understanding these concepts is crucial for optimizing performance and debugging issues such as memory leaks and stack overflows.
 
