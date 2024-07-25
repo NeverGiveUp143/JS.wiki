@@ -73,6 +73,36 @@ JS Engine usually optimizes "hot functions" and uses inline caching techniques t
 
 By leveraging these techniques, the V8 JavaScript engine is able to provide high-performance execution of JavaScript code, enabling the development of complex and responsive web applications and server-side JavaScript environments like Node.js.
 
+## JavaScript Runtime
+
+A JavaScript runtime environment is a software framework that allows JavaScript code to be executed outside of a web browser. The most popular JavaScript runtime environments is:
+
+**Node.js**
+
+Node.js is a free, open-source, cross-platform JavaScript runtime environment that enables developers to run JavaScript on the server-side. It was created in 2009 and allows developers to create servers, web apps, command line tools and scripts using JavaScript.
+Node.js is built on top of the V8 JavaScript engine, which is the same engine used by the Google Chrome browser to execute JavaScript. This allows Node.js to provide a server-side runtime for executing JavaScript code
+
+## Interpreter , Compiler and JIT
+
+An interpreter, compiler, and JIT (Just-In-Time) compiler are different approaches for executing code written in a high-level programming language:
+
+### Interpreter
+
+An interpreter directly executes the source code or bytecode line by line without compiling it to machine code first. It translates each statement into machine instructions and immediately executes them. Interpreted languages include Python, Ruby, and JavaScript (in web browsers).
+
+### Compiler
+
+A compiler reads the entire source code, analyzes it, and translates it into machine code or executable program all at once before execution. The generated machine code can then be executed directly by the computer's processor. Compiled languages include C, C++, and Rust.
+
+### JIT Compiler
+
+A JIT compiler is a combination of an interpreter and a compiler. It first interprets the bytecode, but when it identifies frequently executed code segments (hot spots), it compiles those segments into machine code at runtime. This allows the JVM to optimize the code based on runtime information. The compiled code is then cached for subsequent executions.
+JIT compilers are used in Java and .NET runtimes. They provide the flexibility of interpretation with the performance benefits of compilation for frequently executed code.
+
+### In summary:
+**Interpreter:** Executes code line by line without compiling
+**Compiler:** Translates entire source code to machine code before execution
+**JIT Compiler:** Interprets bytecode initially, compiling frequently executed parts to optimized machine code at runtime
 
 ## JavaScript Hoisting
 Hoisting is a behavior in JavaScript where variable and function declarations are moved to the top of their containing scope during the compilation phase. This means that you can use a variable or function before it is declared in your code. However, it's important to note that only the declarations are hoisted, not the initializations.
