@@ -52,7 +52,7 @@ carArrayPrint();
 ````
 function EvenOrOdd(value) {
     let number = value;
-    while (number % 2 === 0 && number !== 0) {
+    while (number % 2 === 0 && number > 0 ) {
         console.log(number);
         number = number / 2;
     }
@@ -65,7 +65,7 @@ function doWhile(value) {
     do {
         console.log(number);
         number = number / 2;
-    }while (number % 2 === 0 && number !== 0)
+    }while (number % 2 === 0 && number > 0 )
 }
 
 doWhile(20)
