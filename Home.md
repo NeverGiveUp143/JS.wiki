@@ -315,3 +315,104 @@ Additionally, tools like the Chrome DevTools Memory panel can help identify and 
 ## Garbage collection
  Garbage collection in JavaScript is the process of automatically freeing up memory occupied by objects that are no longer in use by the program. The JavaScript engine's garbage collector periodically identifies and removes these unused objects to prevent memory leaks and optimize memory usage.
 
+## Single Threaded Model
+
+In JavaScript, the single-threaded model means that there is one call stack and one memory heap. The call stack is responsible for managing function execution, while the memory heap is used for storing objects and variables. When a function is called, it is pushed onto the call stack, and when it completes, it is popped off the stack.
+
+### Key Characteristics
+
+1. **Synchronous Execution:** JavaScript executes code in a sequential manner. If a function takes a long time to execute, it can block the execution of subsequent code until it completes.
+
+2.** Event Loop:** To handle asynchronous operations without blocking the main thread, JavaScript uses an event loop. This allows the language to perform non-blocking I/O operations, such as fetching data from a server, while still being single-threaded.
+
+3. **Asynchronous Programming:** JavaScript employs callbacks, promises, and async/await to manage asynchronous tasks, allowing other code to run while waiting for a long-running operation to complete.
+
+### Example of the Single-Threaded Model
+
+Consider the following code snippet that demonstrates how JavaScript handles synchronous and asynchronous operations:
+
+````
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Timeout finished");
+}, 2000);
+
+console.log("End");
+````
+Output Explanation
+When this code is executed, the output will be:
+
+````
+Start
+End
+Timeout finished
+````
+
+### Breakdown of Execution
+
+1.** console.log("Start"):** This line is executed first and prints "Start" to the console. It is placed on the call stack and then removed after execution.
+
+2.** setTimeout(...): **This function is called next. It sets a timer for 2000 milliseconds (2 seconds) but does not block the execution of the next 
+line. Instead, it registers the callback to be executed after the timer completes and immediately returns control back to the main thread.
+
+3.** console.log("End"):** This line is executed next, printing "End" to the console.
+
+4.** Timeout Callback:** After 2 seconds, the event loop checks the timer and sees that the callback function from setTimeout is ready to be executed. It is then pushed onto the call stack, and "Timeout finished" is printed.
+
+
+## Execution Context
+
+In JavaScript, the execution context is a crucial concept that defines the environment in which JavaScript code is evaluated and executed. It encompasses the variable scope, the value of this, and the call stack. Understanding execution contexts is essential for grasping how JavaScript manages function calls, variable access, and scope.
+
+### Types of Execution Contexts
+
+There are three primary types of execution contexts in JavaScript:
+
+**Global Execution Context:** This is the default context in which any JavaScript code runs. It is created when the JavaScript engine starts executing the script. In the global context, variables and functions are accessible from anywhere in the code.
+
+**Function Execution Context:** Each time a function is invoked, a new execution context is created for that function. This context contains the function's local variables, parameters, and the value of this. When the function completes, its execution context is removed from the call stack.
+
+**Eval Execution Context:** This context is created when code is executed inside the eval() function. It is not commonly used and is generally discouraged due to security and performance concerns.
+
+### Execution Context Stack
+
+JavaScript uses a call stack to manage execution contexts. The call stack is a stack data structure that keeps track of function calls. When a function is called, its execution context is pushed onto the stack. When the function returns, its context is popped off the stack.
+Example of Execution Context
+
+Consider the following example to illustrate execution contexts:
+
+````
+let globalVar = 'I am a global variable';
+
+function outerFunction() {
+    let outerVar = 'I am from outer function';
+
+    function innerFunction() {
+        let innerVar = 'I am from inner function';
+        console.log(globalVar); // Accessing global variable
+        console.log(outerVar);   // Accessing outer function variable
+        console.log(innerVar);   // Accessing inner function variable
+    }
+
+    innerFunction();
+}
+
+outerFunction();
+````
+**Breakdown of Execution Contexts**
+
+**Global Execution Context:**
+When the script starts, the global context is created, and globalVar is defined.
+
+**Calling outerFunction():**
+The execution context for outerFunction is created and pushed onto the stack. Inside this context, outerVar is defined.
+
+**Calling innerFunction():**
+The execution context for innerFunction is created and pushed onto the stack. Inside this context, innerVar is defined.
+
+**Accessing Variables:**
+innerFunction can access innerVar, outerVar, and globalVar due to JavaScript's lexical scoping rules.
+
+**Returning from Functions:**
+When innerFunction completes, its context is popped off the stack, and control returns to outerFunction. When outerFunction completes, its context is also removed from the stack, returning control to the global context.
